@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HearthLedger — Household Budget</title>
+<meta name="description" content="HearthLedger is a household budget site: plan the month, track every dollar, pay bills on time and grow savings goals.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="#/dashboard">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30"><path d="M16 3 4 13v16h9v-9h6v9h9V13z" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-text">Hearth<em>Ledger</em></span>
+    </a>
+    <p class="topbar-note">Household budget, kept by the hearth</p>
+    <div class="topbar-actions">
+      <span class="month-chip" id="month-chip"></span>
+      <button class="btn btn-ghost" id="reset-data" type="button">Reset demo data</button>
+    </div>
+  </header>
+
+  <nav class="sidenav" id="sidenav" aria-label="Main">
+    <a href="#/dashboard" data-route="dashboard"><span class="nav-ico">▦</span>Dashboard</a>
+    <a href="#/planner" data-route="planner"><span class="nav-ico">◎</span>Budget planner</a>
+    <a href="#/ledger" data-route="ledger"><span class="nav-ico">≣</span>Transactions</a>
+    <a href="#/goals" data-route="goals"><span class="nav-ico">★</span>Savings goals</a>
+    <a href="#/bills" data-route="bills"><span class="nav-ico">▤</span>Bills calendar</a>
+    <a href="#/reports" data-route="reports"><span class="nav-ico">↗</span>Reports</a>
+    <a href="#/tools" data-route="tools"><span class="nav-ico">⚙</span>Calculators</a>
+    <div class="sidenav-foot">
+      <p class="side-balance-label">All accounts</p>
+      <p class="side-balance" id="side-balance">$0</p>
+      <p class="side-balance-sub" id="side-balance-sub"></p>
+    </div>
+  </nav>
+
+  <main class="view" id="view" tabindex="-1"></main>
+
+  <footer class="foot">
+    <p>HearthLedger keeps your figures in this browser only — nothing leaves the house. Add a transaction, set a budget, tick a bill paid: it all stays saved on this device.</p>
+  </footer>
+</div>
+
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" id="modal"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
